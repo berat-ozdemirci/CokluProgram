@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ÇokluProgram.VKIPage"
+             Title="Vücut Kitle İndeksi"
+             BackgroundColor="#002f63">
+
+    <VerticalStackLayout Padding="25" Spacing="20">
+
+        <Border
+            Stroke="#002147"
+            StrokeThickness="5"
+            StrokeShape="3"
+            Padding="10">
+            
+            <VerticalStackLayout>
+                
+                 <Label
+                      Text="Boy (cm)"
+                      FontSize="18"
+                      TextColor="#f3f9d2"
+                      FontAttributes="Bold"/>
+                
+                 <Slider
+                       x:Name="BoyS"
+                       Minimum="100"
+                       Maximum="220"
+                       Value="170"/> 
+                
+                
+                 <Label
+                      x:Name="BoyL"
+                      Text="{Binding Source={x:Reference BoyS},
+                                  Path=Value,
+                                  StringFormat='Boy: {0:F0} cm'}"
+                      FontSize="18"
+                      HorizontalOptions="Center"
+                      TextColor="#fffaf1"/>
+
+                 <Label
+                       Text="Kilo (kg)"
+                       FontSize="18"
+                       TextColor="#f3f9d2"
+                       FontAttributes="Bold"/>
+
+                 <Slider
+                      x:Name="KiloS"
+                      Minimum="30"
+                      Maximum="250"
+                      Value="70"/>
+
+                  <Label
+                      x:Name="KiloL"
+                      Text="{Binding Source={x:Reference KiloS},
+                              Path=Value,
+                              StringFormat='Kilo: {0:F0} kg'}"
+                      FontSize="18"
+                      HorizontalOptions="Center"
+                      TextColor="#fffaf1"/>
+
+                
+            </VerticalStackLayout>
+      
+        </Border>
+
+        <Border
+            Stroke="#f3f9d2"
+            StrokeThickness="5"
+            StrokeShape="3"
+            Padding="10">
+            
+            <Label
+               x:Name="SonucL"
+               Text="Sonuç:"
+               FontSize="18"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center"
+               TextColor="#f3f9d2"/>
+            
+            
+        </Border>
+        
+
+    </VerticalStackLayout>
+</ContentPage>

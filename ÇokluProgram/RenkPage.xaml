@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ÇokluProgram.RenkPage"
+             Title="Renk"
+             BackgroundColor="#002f63">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="18">
+
+            <Border
+                Stroke="#002147"
+                StrokeThickness="5"
+                StrokeShape="10"
+                Padding="10">
+                
+                
+                <VerticalStackLayout>
+                    <Label
+                         Text="RENK SEÇİCİ"
+                         FontSize="26"
+                         FontAttributes="Bold"
+                         HorizontalOptions="Center"
+                         TextColor="White"/>
+
+                     <Label
+                         Text="Kırmızı  (R)"
+                         FontAttributes="Bold"
+                         FontSize="17"/>
+
+                     <Slider
+                         x:Name="RSlider"
+                         Minimum="0"
+                         Maximum="255"
+                         Value="128"
+                         ValueChanged="RenkSlider_ValueChanged"/>
+
+                     <Label
+                         x:Name="RLabel"
+                         Text="Kırmızı: 128"
+                         HorizontalOptions="Center"/>
+
+                     <Label
+                         Text="Yeşil (G)"
+                         FontAttributes="Bold"
+                         FontSize="17"/>
+
+                     <Slider
+                         x:Name="GSlider"
+                         Minimum="0"
+                         Maximum="255"
+                         Value="128"
+                         ValueChanged="RenkSlider_ValueChanged"/>
+
+                     <Label
+                         x:Name="GLabel"
+                         Text="Yeşil: 128"
+                         HorizontalOptions="Center"/>
+
+                     <Label
+                         Text="Mavi (B)"
+                         FontAttributes="Bold"
+                         FontSize="17"/>
+
+                     <Slider
+                         x:Name="BSlider"
+                         Minimum="0"
+                         Maximum="255"
+                         Value="128"
+                         ValueChanged="RenkSlider_ValueChanged"/>
+
+                     <Label
+                         x:Name="BLabel"
+                         Text="Mavi: 128"
+                         HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+         
+            <Border
+                Stroke="#777777"
+                StrokeThickness="1"
+                HeightRequest="140"
+                StrokeShape="RoundRectangle 12">
+
+                <BoxView
+                    x:Name="RenkOnizleme"
+                    Color="#808080"/>
+            </Border>
+
+            <Label
+                x:Name="HexLabel"
+                Text="#808080"
+                FontSize="22"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="#f3f9d2"/>
+
+            <Button
+                Text="HEX KODUNU KOPYALA"
+                BackgroundColor="#f3f9d2"
+                TextColor="#002f63"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="50"
+                Clicked="Kopyala_Clicked"/>
+
+            <Button
+                Text="RASTGELE RENK OLUŞTUR"
+                BackgroundColor="#f3f9d2"
+                TextColor="#002f63"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="50"
+                Clicked="RastgeleRenk_Clicked"/>   
+            
+            
+           
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

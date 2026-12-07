@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ÇokluProgram.KrediHesapPage"
+             Title="Kredi Hesapla"
+             BackgroundColor="#002f63">
+    
+    <VerticalStackLayout Padding="20" Spacing="10">
+        <Border
+            Stroke="#002147"
+            StrokeThickness="5"
+            StrokeShape="3"
+            Padding="10">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label
+                    Text="Kredi Türü"
+                    FontAttributes="Bold"/>
+                <Picker 
+                    x:Name="KrediPicker"
+                    Title="Kredi türünü seçiniz."
+                    BackgroundColor="#002147">
+
+                    <Picker.Items>
+                        <x:String>İhtiyaç Kredisi</x:String>
+                        <x:String>Taşıt Kredisi</x:String>
+                        <x:String>Konut Kredisi</x:String>
+                        <x:String>Ticari Kredi</x:String>
+                    </Picker.Items>
+                </Picker>
+
+
+                <Label 
+                    Text="Kredi Tutarı(TL)"
+                    FontAttributes="Bold"/>
+                <Entry 
+                    x:Name="TutarEntry"
+                    Placeholder="Kredi tutarını girin."
+                    Keyboard="Numeric"
+                    BackgroundColor="#002147"/>
+
+
+                <Label 
+                    Text="Yıllık Faiz Oranı(%)"
+                    FontAttributes="Bold"/>
+                <Entry 
+                    x:Name="FaizEntry"
+                    Placeholder="Yıllık faiz oranını girin."
+                    Keyboard="Numeric"
+                    BackgroundColor="#002147"/>
+
+
+                <Label 
+                    Text="Vade Süresi"
+                    FontAttributes="Bold"/>
+
+                <Slider 
+                    x:Name="SliderVade"
+                    Minimum="1"
+                    Maximum="120"
+                    Value="12"/>
+
+                <Label
+                    Text="{Binding Source={x:Reference SliderVade},
+                            Path=Value,
+                            StringFormat='Vade: {0:F0} Ay'}"
+                    FontSize="18"
+                    HorizontalOptions="Center"
+                    TextColor="#fffaf1"/>
+            </VerticalStackLayout>
+           
+        </Border>
+
+        <Button
+                Text="KREDİ HESAPLA"
+                BackgroundColor="#f3f9d2"
+                TextColor="#002f63"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="55"
+                Clicked="KrediHesapla_Clicked"/>
+        <Label
+                x:Name="SonucLabel"
+                FontSize="17"
+                HorizontalOptions="Center"
+                TextColor="#fffcfa"/>
+
+    </VerticalStackLayout>
+</ContentPage>
